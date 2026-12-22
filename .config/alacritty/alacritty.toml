@@ -1,0 +1,26 @@
+[general]
+import = [
+  "catppuccin-latte.toml"
+  ]
+[font]
+size = 14
+
+[font.normal]
+family = "CodeNewRoman Nerd Font"
+style = "Regular"
+
+[font.bold]
+family = "CodeNewRoman Nerd Font"
+style = "Bold"
+
+[font.italic]
+family = "CodeNewRoman Nerd Font"
+style = "Italic"
+
+[font.bold_italic]
+family = "CodeNewRoman Nerd Font"
+style = "Bold"
+
+
+
+
