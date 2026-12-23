@@ -14,3 +14,4 @@ set wildmenu               " menu when completing commands
 " Space then e: open or close the tree
 let mapleader = " "
 nnoremap <leader>e :Lexplore<CR>
+set rtp+=/opt/homebrew/opt/fzf | nnoremap <Space>f :FZF --preview head\ -100\ {}<CR>
