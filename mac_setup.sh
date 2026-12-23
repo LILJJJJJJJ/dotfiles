@@ -25,6 +25,7 @@ link() {
 
 link .zshrc
 link .zprofile
+lint .vimrc
 link .config/nvim
 link .config/yazi
 link .config/alacritty

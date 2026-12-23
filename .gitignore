@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Vim / Neovim temporary files
+*.swp
+*.swo
+*~
+.netrwhist
+
+# Backups made by mac_setup.sh
+*.backup.*
+
+# Karabiner: track only the settings file
+.config/karabiner/*
+!.config/karabiner/karabiner.json
+
+# Secrets, as a safety net
+.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# History and logs
+.zsh_history
+*.log

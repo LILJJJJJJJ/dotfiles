@@ -4,8 +4,8 @@ SAVEHIST=10000
 setopt HIST_SAVE_NO_DUPS
 setopt INC_APPEND_HISTORY
 
-export EDITOR="nvim"
-export VISUAL="nvim"
+export EDITOR="vim"
+export VISUAL="vim"
 
 function y() {
 	local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
