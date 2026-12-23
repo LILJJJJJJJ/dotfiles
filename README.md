@@ -1,61 +1,57 @@
-## Setup process for macos
+# dotfiles
 
-### Install basic stuff in cli 
-```bash
-# comes with gcc, clang, git, swift, make
-xcode-select --install
+Personal shell, editor and terminal configs.
 
-# homebrew
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >> ~/.zprofile
-eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+## Structure
 
 ```
-
-### Install Apps
-```
-# Generic Stuff
-# font needs to restart mac to register font to be used
-brew install --cask font-code-new-roman-nerd-font 
-
-# Standard Apps
-brew install --cask karabiner-elements
-brew install --cask winc
-brew install --cask alacritty
-brew install --cask shottr
-brew install --cask spotify
-brew install --cask telegram
-
-
-
-# cli apps
-brew install macmon
-brew install herdr
-brew install neovim
-brew install yazi
-brew install fzf
-brew install fastfetch
-brew install uv
+.dotfiles/
+|-- .config/
+|   |-- alacritty/     # terminal
+|   |-- herdr/         # agent multiplexer
+|   |-- karabiner/     # key remapping (macOS)
+|   |-- nvim/          # editor
+|   +-- yazi/          # file manager
+|-- .gitignore         # keeps app-generated files out
+|-- .zshrc             # shell config
+|-- .zprofile          # Homebrew path (macOS)
+|-- .macos             # system preferences (macOS)
+|-- Brewfile           # packages and apps (macOS)
+|-- mac_setup.sh       # setup script (macOS)
++-- README.md
 ```
 
+## Setup
 
-### MacOS configs
-- Sound: turn off Alert Volume
-- Appearance: Theme to Light
-- Appearance: Theme/Color to Pink
-- Accessibility: Turn on Reduce Motion
-- Desktop & Dock: 
-  - Auto hide and show Dock
-  - click wallpaper to show desktop -> only in stage manager
-  - dim widgets -> Never
-  - Mission Control, turn off auto rearrange spaces
-- Displays: 
-  - More Space
-  - audo adjust brightness -> Off
-  - true tone -> Off
-- Menu Bar:
-  - auto hide -> Never
-- Keyboard:
-  - Press global key to do nothing
-  - in keyboard shortcut use f1, f2.. as standard function keys-> On
-- Battery: turn off slightly dim when on batt, and set charge to 80%
+### macOS
+
+```sh
+xcode-select --install    # provides git; wait for it to finish
+git clone https://github.com/<your-username>/dotfiles.git ~/.dotfiles
+cd ~/.dotfiles
+./mac_setup.sh
+```
+
+#### Optional: set up pushing
+
+```sh
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+
+ssh-keygen -t ed25519 -C "you@example.com"
+pbcopy < ~/.ssh/id_ed25519.pub   # add at GitHub → Settings → SSH and GPG keys
+
+git -C ~/.dotfiles remote set-url origin git@github.com:<your-username>/dotfiles.git
+ssh -T git@github.com            # test the connection
+```
+Then install [Alacritty](https://github.com/alacritty/alacritty/releases), grant any permissions macOS asks for, and restart.
+
+### Linux
+
+No setup script yet. Install `zsh`, `git`, `neovim`, `yazi`, `fzf`, `fastfetch` and any other tools you use, clone the repo to `~/.dotfiles`, then link what you need:
+
+```sh
+mkdir -p ~/.config
+ln -s ~/.dotfiles/.zshrc ~/.zshrc
+ln -s ~/.dotfiles/.config/nvim ~/.config/nvim
+```
