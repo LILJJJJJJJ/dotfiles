@@ -10,6 +10,7 @@ set expandtab tabstop=4 shiftwidth=4
 set autoindent
 set backspace=indent,eol,start
 set wildmenu               " menu when completing commands
+set scrolloff=10
 
 " Space then e: open or close the tree
 let mapleader = " "
